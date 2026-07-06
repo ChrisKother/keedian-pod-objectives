@@ -1,0 +1,814 @@
+
+<title>Keedian · Objetivos por POD — Julio 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --page-bg: #EEF2F7;
+    --card-bg: #FFFFFF;
+    --card-border: #D4DFEA;
+    --text-primary: #1A2844;
+    --text-secondary: #5B738F;
+    --text-muted: #8BA2BA;
+    --divider: #E4EBF3;
+
+    --c-bot:    #2563EB;
+    --c-core:   #059669;
+    --c-di:     #D97706;
+    --c-infra:  #7C3AED;
+    --c-cross:  #0F766E;
+
+    --s-active:  #0D6E3F;
+    --s-blocked: #B91C1C;
+    --s-pending: #92600A;
+    --s-done:    #374151;
+    --s-critical:#991B1B;
+
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --font-mono: "SF Mono", "Cascadia Code", ui-monospace, monospace;
+  }
+
+  html { font-family: var(--font); font-size: 14px; background: var(--page-bg); color: var(--text-primary); }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--text-primary);
+    color: #fff;
+    padding: 18px 32px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 2px solid #2D4164;
+  }
+  .site-header h1 { font-size: 15px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  .site-header .meta { font-size: 12px; color: #8BA2BA; letter-spacing: .03em; }
+  .badge { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; background: #2563EB; color: #fff; padding: 2px 9px; }
+  .badge-teal  { background: var(--c-cross); }
+  .badge-amber { background: #B45309; }
+
+  /* ── CROSS-POD BANNER ── */
+  .cross-banner {
+    background: #0F4C3A;
+    border-bottom: 2px solid #0D6E3F;
+    padding: 16px 32px;
+  }
+  .cross-banner-title {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #6EE7B7;
+    margin-bottom: 10px;
+  }
+  .cross-goals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .cross-goal {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(110,231,183,.2);
+    padding: 10px 14px;
+    flex: 1;
+    min-width: 220px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .cross-goal-num {
+    font-size: 11px;
+    font-weight: 800;
+    color: #6EE7B7;
+    font-family: var(--font-mono);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .cross-goal-text {
+    font-size: 12.5px;
+    color: #D1FAE5;
+    line-height: 1.45;
+  }
+  .cross-goal-text strong { color: #ECFDF5; }
+  .cross-goal-deadline {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    color: #A7F3D0;
+    display: block;
+    margin-top: 4px;
+    font-family: var(--font-mono);
+  }
+  .cross-pods {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+  }
+  .cpod {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    padding: 1px 6px;
+    color: #fff;
+  }
+  .cpod-bot   { background: var(--c-bot); }
+  .cpod-core  { background: var(--c-core); }
+  .cpod-di    { background: var(--c-di); }
+  .cpod-infra { background: var(--c-infra); }
+
+  /* ── MILESTONE STRIP ── */
+  .milestone-strip {
+    background: #1E2E48;
+    border-bottom: 1px solid #2D4164;
+    padding: 10px 32px;
+  }
+  .milestone-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .ms-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #8BA2BA;
+    margin-right: 16px;
+    white-space: nowrap;
+  }
+  .ms-items {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .ms-item {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  .ms-node {
+    padding: 5px 14px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #E2E8F0;
+    white-space: nowrap;
+    border: 1px solid #2D4164;
+    background: #253554;
+    line-height: 1.35;
+  }
+  .ms-node strong { color: #fff; display: block; font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+  .ms-node.active { border-color: #2563EB; background: #1E3A6E; }
+  .ms-node.active strong { color: #93C5FD; }
+  .ms-node.next  { border-color: #059669; background: #1A3A2E; }
+  .ms-node.next strong  { color: #6EE7B7; }
+  .ms-node.aspirational { border-color: #7C3AED; background: #2D1B4E; }
+  .ms-node.aspirational strong { color: #C4B5FD; }
+  .ms-arrow {
+    width: 20px;
+    height: 1px;
+    background: #2D4164;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .ms-arrow::after {
+    content: '›';
+    position: absolute;
+    right: -5px;
+    top: -8px;
+    color: #4A6080;
+    font-size: 14px;
+  }
+
+  /* ── BOARD ── */
+  .board {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 24px 48px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .card-full { grid-column: 1 / -1; }
+
+  /* ── POD CARD ── */
+  .pod-card { background: var(--card-bg); border: 1px solid var(--card-border); display: flex; flex-direction: column; overflow: hidden; }
+  .pod-inner { display: flex; gap: 0; flex: 1; }
+  .pod-rail  { width: 4px; flex-shrink: 0; align-self: stretch; }
+  .pod-body  { flex: 1; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
+
+  .pod-head  { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .pod-name  { font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; line-height: 1.2; }
+  .pod-sprint { font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); white-space: nowrap; padding-top: 1px; }
+
+  .pod-formal-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    background: #EDE9FE;
+    color: #5B21B6;
+    border: 1px solid #C4B5FD;
+    padding: 2px 8px;
+    margin-top: 5px;
+    display: inline-block;
+  }
+
+  .team-row  { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .team-label { font-size: 10px; text-transform: uppercase; letter-spacing: .07em; color: var(--text-muted); font-weight: 600; margin-right: 2px; }
+  .chip      { font-size: 11px; background: var(--page-bg); color: var(--text-secondary); padding: 2px 8px; border: 1px solid var(--divider); font-weight: 500; white-space: nowrap; }
+  .chip.lead { font-weight: 700; color: var(--text-primary); background: #DDE6F0; border-color: #B8CBE0; }
+  .chip.arch { font-weight: 700; color: #5B21B6; background: #EDE9FE; border-color: #C4B5FD; }
+
+  .sep { height: 1px; background: var(--divider); margin: 0 -22px; }
+
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+
+  .obj-list  { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .obj-item  { display: grid; grid-template-columns: 14px 1fr auto; align-items: baseline; gap: 8px; font-size: 13px; line-height: 1.4; }
+  .obj-num   { font-size: 10px; font-weight: 700; color: var(--text-muted); font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .obj-text  { color: var(--text-primary); }
+  .obj-status { font-size: 10px; font-weight: 600; letter-spacing: .04em; white-space: nowrap; align-self: start; }
+  .obj-status.active   { color: var(--s-active); }
+  .obj-status.blocked  { color: var(--s-blocked); }
+  .obj-status.pending  { color: var(--s-pending); }
+  .obj-status.done     { color: var(--s-done); }
+  .obj-status.critical { color: var(--s-critical); font-weight: 800; }
+
+  .obj-note { font-size: 11px; color: var(--text-secondary); margin-top: 2px; padding-left: 22px; line-height: 1.4; }
+
+  .blockers-section { background: #FEF2F2; border: 1px solid #FECACA; padding: 10px 14px; }
+  .blockers-section .section-label { color: #B91C1C; margin-bottom: 6px; }
+  .blocker-item { font-size: 12px; color: #7F1D1D; padding: 3px 0; display: flex; gap: 7px; align-items: baseline; line-height: 1.4; }
+  .blocker-item::before { content: "⚑"; font-size: 10px; color: #DC2626; flex-shrink: 0; }
+
+  .done-section { background: #F0FDF4; border: 1px solid #BBF7D0; padding: 8px 14px; }
+  .done-section .section-label { color: #15803D; margin-bottom: 4px; }
+  .done-item { font-size: 12px; color: #14532D; padding: 2px 0; display: flex; gap: 7px; align-items: baseline; line-height: 1.4; }
+  .done-item::before { content: "✓"; font-size: 10px; color: #16A34A; flex-shrink: 0; font-weight: 700; }
+
+  .info-section { background: #EFF6FF; border: 1px solid #BFDBFE; padding: 10px 14px; }
+  .info-section .section-label { color: #1D4ED8; margin-bottom: 6px; }
+  .info-item { font-size: 12px; color: #1E3A8A; padding: 3px 0; display: flex; gap: 7px; align-items: baseline; line-height: 1.4; }
+  .info-item::before { content: "→"; font-size: 10px; color: #3B82F6; flex-shrink: 0; font-weight: 700; }
+
+  /* ── DEPS TABLE ── */
+  .deps-section { grid-column: 1 / -1; background: var(--card-bg); border: 1px solid var(--card-border); padding: 20px 24px; }
+  .deps-title { font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--text-primary); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--divider); }
+  .deps-table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .deps-table thead th { text-align: left; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--text-muted); padding: 0 12px 8px 0; border-bottom: 1px solid var(--divider); }
+  .deps-table tbody tr { border-bottom: 1px solid var(--divider); }
+  .deps-table tbody tr:last-child { border-bottom: none; }
+  .deps-table tbody td { padding: 9px 12px 9px 0; color: var(--text-primary); vertical-align: top; line-height: 1.4; }
+
+  .pod-tag { font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 2px 7px; color: #fff; white-space: nowrap; }
+  .pt-bot   { background: var(--c-bot); }
+  .pt-core  { background: var(--c-core); }
+  .pt-di    { background: var(--c-di); }
+  .pt-infra { background: var(--c-infra); }
+  .pt-ops   { background: #374151; }
+
+  .risk-high   { font-weight: 700; color: #B91C1C; }
+  .risk-medium { font-weight: 600; color: #92600A; }
+  .risk-low    { color: var(--text-secondary); }
+
+  /* ── NEXT STEPS ── */
+  .next-steps-section { grid-column: 1 / -1; background: var(--card-bg); border: 1px solid var(--card-border); padding: 20px 24px; }
+  .ns-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .ns-table thead th { text-align: left; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--text-muted); padding: 0 12px 8px 0; border-bottom: 1px solid var(--divider); }
+  .ns-table tbody tr { border-bottom: 1px solid var(--divider); }
+  .ns-table tbody tr:last-child { border-bottom: none; }
+  .ns-table tbody td { padding: 8px 12px 8px 0; vertical-align: top; line-height: 1.4; }
+  .person-tag { font-size: 10px; font-weight: 700; letter-spacing: .04em; padding: 2px 7px; color: #fff; white-space: nowrap; display: inline-block; }
+  .person-christian { background: #0369A1; }
+  .person-lautaro   { background: #7C3AED; }
+  .person-jmc       { background: #059669; }
+  .person-leandro   { background: #B45309; }
+  .person-daniel    { background: #374151; }
+  .person-equipo    { background: #1A2844; }
+
+  code { font-size: 11px; background: var(--page-bg); padding: 1px 4px; font-family: var(--font-mono); }
+
+  @media (max-width: 768px) {
+    .board { grid-template-columns: 1fr; padding: 16px 12px 40px; }
+    .card-full { grid-column: 1; }
+    .site-header, .cross-banner, .milestone-strip { padding: 14px 16px; }
+    .cross-goals { flex-direction: column; }
+    .ms-items { flex-direction: column; gap: 4px; }
+    .ms-arrow { display: none; }
+  }
+</style>
+
+<!-- ── HEADER ── -->
+<header class="site-header">
+  <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+    <h1>Keedian Engineering</h1>
+    <span class="badge">Cross Pod</span>
+  </div>
+  <span class="meta">Objetivos por POD · Julio–Agosto 2026 &nbsp;·&nbsp; Actualizado 6/jul</span>
+</header>
+
+<!-- ── CROSS-POD BANNER ── -->
+<section class="cross-banner">
+  <div style="max-width:1280px;margin:0 auto;">
+    <div class="cross-banner-title">Objetivos Cross-Pod — North Star julio–agosto</div>
+    <div class="cross-goals">
+
+      <div class="cross-goal">
+        <div class="cross-goal-num">C1</div>
+        <div class="cross-goal-text">
+          <strong>PROD con data de United Pacific + Chedraui fluyendo a escala</strong> — ambiente productivo habilitado, inventory poblado (sites/assets/devices), telemetría y alarmas normalizadas. <em>7-Eleven queda para después.</em>
+          <span class="cross-goal-deadline">Vence: 31/jul</span>
+          <div class="cross-pods">
+            <span class="cpod cpod-core">Core Platform</span>
+            <span class="cpod cpod-di">Data Ingestion</span>
+            <span class="cpod cpod-infra">Infra POD</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cross-goal">
+        <div class="cross-goal-num">C2</div>
+        <div class="cross-goal-text">
+          <strong>Rules Engine MVP operativo</strong> — conversión automática alarma→ticket según clasificación, entidad objetivo (site/device/asset) y perfiles; reglas FDD simples 1:1. Sin métricas computadas ni combinaciones.
+          <span class="cross-goal-deadline">Depende: datos normalizados + infra PROD</span>
+          <div class="cross-pods">
+            <span class="cpod cpod-core">Core Platform</span>
+            <span class="cpod cpod-di">Data Ingestion</span>
+            <span class="cpod cpod-infra">Infra POD</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cross-goal">
+        <div class="cross-goal-num">C3</div>
+        <div class="cross-goal-text">
+          <strong>Bot inicia consumo del nuevo modelo de datos</strong> — mapear modelo actual al nuevo, detallar APIs necesarias (alarmas, telemetría, tickets, inventory, horarios). Acceso directo a DB para pruebas mientras no haya API.
+          <span class="cross-goal-deadline">Inicio: julio · API: por definir</span>
+          <div class="cross-pods">
+            <span class="cpod cpod-bot">Bot/AI</span>
+            <span class="cpod cpod-core">Core Platform</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cross-goal">
+        <div class="cross-goal-num">C4</div>
+        <div class="cross-goal-text">
+          <strong>Switch a nueva plataforma (UP + Chedraui)</strong> — Q1 agosto: validar comparando con plataforma legacy. Q2 agosto: cutover a nueva plataforma si validación aprobada.
+          <span class="cross-goal-deadline">Aspiracional: segunda quincena agosto</span>
+          <div class="cross-pods">
+            <span class="cpod cpod-bot">Bot/AI</span>
+            <span class="cpod cpod-core">Core Platform</span>
+            <span class="cpod cpod-di">Data Ingestion</span>
+            <span class="cpod cpod-infra">Infra POD</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── MILESTONE STRIP ── -->
+<div class="milestone-strip">
+  <div class="milestone-inner">
+    <div class="ms-label">Hoja de ruta</div>
+    <div class="ms-items">
+      <div class="ms-item">
+        <div class="ms-node active">
+          <strong>Julio · Ahora</strong>
+          PROD con UP+Chedraui a escala<br>Rules Engine MVP + Infra lista
+        </div>
+      </div>
+      <div class="ms-arrow"></div>
+      <div class="ms-item">
+        <div class="ms-node next">
+          <strong>Agosto Q1</strong>
+          Validar nueva plataforma vs legacy<br>Prueba con Operaciones
+        </div>
+      </div>
+      <div class="ms-arrow"></div>
+      <div class="ms-item">
+        <div class="ms-node aspirational">
+          <strong>Agosto Q2 · Aspiracional</strong>
+          Switch UP+Chedraui a nueva plataforma<br>si validación aprobada
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── BOARD ── -->
+<main class="board">
+
+  <!-- ─── BOT / AI POD ── -->
+  <div class="pod-card">
+    <div class="pod-inner">
+      <div class="pod-rail" style="background:var(--c-bot)"></div>
+      <div class="pod-body">
+
+        <div class="pod-head">
+          <div class="pod-name" style="color:var(--c-bot)">Bot / AI Automation</div>
+          <div class="pod-sprint">Sprint 17–18</div>
+        </div>
+
+        <div class="team-row">
+          <span class="team-label">Equipo</span>
+          <span class="chip lead">Lautaro Avecilla (lead)</span>
+          <span class="chip">Brandon Reyes</span>
+          <span class="chip">Christian Kother</span>
+          <span class="chip">Eric Wright</span>
+        </div>
+
+        <div class="sep"></div>
+
+        <div>
+          <div class="section-label">Objetivos julio</div>
+          <ul class="obj-list">
+            <li class="obj-item">
+              <span class="obj-num">01</span>
+              <span class="obj-text"><strong>Mapear modelo de datos actual al nuevo</strong> — Lautaro: analizar relaciones (asset vs device), listar dudas/gaps conceptuales, documentar necesidades de APIs y eventos para consumo de bot en nueva plataforma</span>
+              <span class="obj-status active">Esta semana</span>
+            </li>
+            <li class="obj-item">
+              <span class="obj-num">02</span>
+              <span class="obj-text"><strong>Loop de medición completo</strong> — KPIs #30/#36/#41/#43 en UI + backfill scoring 25%→90% (~$15–30, decisión Brandon)</span>
+              <span class="obj-status active">Activo</span>
+            </li>
+            <li class="obj-item">
+              <span class="obj-num">03</span>
+              <span class="obj-text"><strong>Colocar agentes antes del IVR</strong> — sin cross-dependencias. Genera información de tasa de contacto y comportamiento antes de IVR. <em>Sin bloqueo externo.</em></span>
+              <span class="obj-status active">Activo</span>
+            </li>
+            <li class="obj-item">
+              <span class="obj-num">04</span>
+              <span class="obj-text"><strong>Cerrar calls_v3</strong> — deprecar <code>audit_logs</code>, migrar lectores, branch <code>feat/calls-v3-ui-read-migration</code></span>
+              <span class="obj-status active">Activo</span>
+            </li>
+            <li class="obj-item">
+              <span class="obj-num">05</span>
+              <span class="obj-text"><strong>Agentes in BAU</strong> — generar información del proceso de negocio como subproducto de cada interacción; alineado con objetivo de medición</span>
+              <span class="obj-status pending">Pendiente</span>
+            </li>
+          </ul>
+          <p class="obj-note">ℹ No hay compromiso de "bot listo en nueva plataforma" para fin de julio. Julio = preparar condiciones, mapear modelo y detallar necesidades de API/eventos.</p>
+        </div>
+
+        <div class="info-section">
+          <div class="section-label">Necesidades de API para nueva plataforma</div>
+          <div class="info-item">Creación y lectura de alarmas y tickets por asset</div>
+          <div class="info-item">Telemetría: series temporales últimas 24h por asset (contexto para decisiones del bot)</div>
+          <div class="info-item">Publicación en tópico al crearse alarma/ticket (Kafka / MQTT / Kinesis — a definir con Leandro)</div>
+          <div class="info-item">Inventory: sites, assets, devices (aún no expuesto en front)</div>
+          <div class="info-item">Horarios de tienda por sitio (workaround temporal mientras no esté en Inventory/front)</div>
+        </div>
+
+        <div class="blockers-section">
+          <div class="section-label">Blockers</div>
+          <div class="blocker-item"><strong>Rules Engine no implementado</strong> — sin él el bot no puede simular el flujo actual VSS (alarma→ticket) ni operar end-to-end en la nueva plataforma</div>
+          <div class="blocker-item">APIs de Energy Core para bot aún no definidas ni expuestas — Leandro debe confirmar y exponer endpoints</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── CORE PLATFORM ── -->
+  <div class="pod-card">
+    <div class="pod-inner">
+      <div class="pod-rail" style="background:var(--c-core)"></div>
+      <div class="pod-body">
+
+        <div class="pod-head">
+          <div class="pod-name" style="color:var(--c-core)">Core Platform</div>
+          <div class="pod-sprint">Sprint activo</div>
+        </div>
+
+        <div class="team-row">
+          <span class="team-label">Equipo</span>
+          <span class="chip lead">Leandro Orban (lead)</span>
+          <span class="chip">Micaela Jofré</span>
+          <span class="chip">José Acosta</span>
+          <span class="chip">Jimmy Valdez</span>
+        </div>
+
+        <div class="sep"></div>
+
+        <div>
+          <div class="section-label">Objetivos julio</div>
+          <ul class="obj-list">
+            <li class="obj-item">
+              <span class="obj-num">01</span>
+              <span class="obj-text"><strong>Rules Engine MVP</strong> — Leandro: revisar definición en repo, acordar alcance con JMC/Christian. <em>Alcance acordado:</em> alarma→ticket según clasificación + entidad objetivo (site/device/asset) + perfiles; reglas FDD 1:1 simples. Sin métricas computadas ni combinaciones.</span>
+              <span class="obj-status critical">⚑ Crítico · Gates todo</span>
+            </li>
+            <li class="obj-item">
+              <span class="obj-num">02</span>
+              <span class="obj-text"><strong>Poblar inventory UP + Chedraui</strong> — José Miguel: cargar sites/assets/devices en el nuevo modelo usando resultados del Discovery (ya disponibles para UP y Chedraui). Coordinar con Leandro por gaps del modelo.</span>
+              <span class="obj-status active">En progreso</span>
+            </li>
+            <li class="obj-item">
+              <span class="obj-num">03</span>
+              <span class="obj-text"><strong>Exponer APIs para bots</strong> — Leandro: confirmar y publicar endpoints de Energy Core que necesita Bot/AI: tickets, alarmas, telemetría por asset, evaluación de emisión de eventos en tópicos</span>
+              <span class="obj-status pending">Por confirmar</span>
+            </li>
+            <li class="obj-item">
+              <span class="obj-num">04</span>
+              <span class="obj-text"><strong>Validación semanal con Operaciones</strong> — sesiones focalizadas en Rules Engine y Ticket Management Workflow; José Miguel coordina. Abel ya tiene accesos.</span>
+              <span class="obj-status active">Activo</span>
+            </li>
+            <li class="obj-item">
+              <span class="obj-num">05</span>
+              <span class="obj-text"><strong>PRD-01 Inventory + PRD-02 Occurrences + PRD-04 Tickets</strong> — navegación jerarquía, gestión de alarmas y casos (Micaela, José, Jimmy)</span>
+              <span class="obj-status active">Activo</span>
+            </li>
+          </ul>
+          <p class="obj-note">ℹ 2 sitios UP + 2 Chedraui + 2 7-Eleven en DEV para pruebas iniciales (telemetría + alarmas). Luego replicar a PROD. DEV: ingesta limitada con limpieza periódica (~1–2 meses).</p>
+        </div>
+
+        <div class="blockers-section">
+          <div class="section-label">Blockers</div>
+          <div class="blocker-item"><strong>Datos normalizados incompletos</strong> — sin sites/assets/devices en el nuevo modelo no se puede probar Rules Engine ni ver telemetría de Chedraui ni UP</div>
+          <div class="blocker-item">Feedback de Operaciones ausente desde demo del 11/jun — Christian gestiona deadline "no news, good news" con Abel y Martino</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── DATA INGESTION ── -->
+  <div class="pod-card">
+    <div class="pod-inner">
+      <div class="pod-rail" style="background:var(--c-di)"></div>
+      <div class="pod-body">
+
+        <div class="pod-head">
+          <div class="pod-name" style="color:var(--c-di)">Data Ingestion</div>
+          <div class="pod-sprint">Sprint 7</div>
+        </div>
+
+        <div class="team-row">
+          <span class="team-label">Equipo</span>
+          <span class="chip lead">José Miguel Concha (lead)</span>
+          <span class="chip">Rabdy Gutiérrez</span>
+          <span class="chip">Raúl Gutiérrez</span>
+          <span class="chip">Luis Ojeda</span>
+        </div>
+
+        <div class="sep"></div>
+
+        <div>
+          <div class="section-label">Objetivos julio</div>
+          <ul class="obj-list">
+            <li class="obj-item">
+              <span class="obj-num">01</span>
+              <span class="obj-text"><strong>Data Chedraui + UP completa en productivo</strong> — Emerson Setpoint Check (activación consumo Chedraui) + Site Setup en PROD. Foco: UP y Chedraui a escala. 7-Eleven espera. <em>(cross C1)</em></span>
+              <span class="obj-status active">Crítico · 31/jul</span>
+            </li>
+            <li class="obj-item">
+              <span class="obj-num">02</span>
+              <span class="obj-text"><strong>Poblar inventory: sites/assets/devices</strong> — cargar el resultado del Discovery manual para UP y Chedraui en la nueva base. Coordinar con Leandro por gaps de modelo. Discovery ya existe (Thingsport + auditorías).</span>
+              <span class="obj-status active">Activo · urgente</span>
+            </li>
+            <li class="obj-item">
+              <span class="obj-num">03</span>
+              <span class="obj-text"><strong>Inputs para Rules Engine</strong> — proveer datos normalizados (telemetría, assets, sitios) que necesita Leandro. Coordinar contratos de datos con Core Platform.</span>
+              <span class="obj-status active">Activo</span>
+            </li>
+            <li class="obj-item">
+              <span class="obj-num">04</span>
+              <span class="obj-text"><strong>Keedian Link: LoRaWAN + Danfoss</strong> — nuevos componentes para PoC TOTUS</span>
+              <span class="obj-status pending">Backlog</span>
+            </li>
+          </ul>
+          <p class="obj-note">ℹ Alarmas son prioridad sobre telemetría (Operaciones trabaja por alarmas). Excepción: Chedraui requiere telemetría prioritaria por FDD en curso (servicio pagado).</p>
+        </div>
+
+        <div class="blockers-section">
+          <div class="section-label">Blockers</div>
+          <div class="blocker-item">Entorno PROD depende de Infra POD levantando ambiente — coordinación cross-pod requerida</div>
+          <div class="blocker-item">Gaps del modelo de datos (sites/assets/devices) deben resolverse con Leandro antes de poblar a escala</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── PLATFORM ENGINEERING (INFRA POD) ── -->
+  <div class="pod-card">
+    <div class="pod-inner">
+      <div class="pod-rail" style="background:var(--c-infra)"></div>
+      <div class="pod-body">
+
+        <div class="pod-head">
+          <div class="pod-name" style="color:var(--c-infra)">Platform Engineering · Infra POD</div>
+          <div class="pod-sprint">Activo</div>
+        </div>
+
+        <div style="margin-top:-6px;">
+          <span class="pod-formal-badge">POD formal con co-autoría en decisiones técnicas</span>
+        </div>
+
+        <div class="team-row">
+          <span class="team-label">Equipo</span>
+          <span class="chip lead">Daniel Castellanos (lead)</span>
+          <span class="chip arch">Nicolás Sanfilippo</span>
+          <span class="chip">Edgar Arévalo</span>
+          <span class="chip">Rabdy Gutiérrez</span>
+        </div>
+
+        <div class="sep"></div>
+
+        <div>
+          <div class="section-label">Objetivos julio (primeras 2 semanas · crítico)</div>
+          <ul class="obj-list">
+            <li class="obj-item">
+              <span class="obj-num">01</span>
+              <span class="obj-text"><strong>Levantar ambiente PROD</strong> — replicar DEV en cuenta de producción vía Terraform (IaC ya cubre casi todo Core Platform incl. front/BFF). Revisar settings de escalabilidad y monitoreo. Créditos AWS negociados: ~$45,000.</span>
+              <span class="obj-status critical">⚑ Crítico · 2 semanas</span>
+            </li>
+            <li class="obj-item">
+              <span class="obj-num">02</span>
+              <span class="obj-text"><strong>Prueba de estrés/performance</strong> — levantar PROD, dispararle datos a escala esperada, medir con Grafana, identificar cuellos de botella de performance, luego apagar. Alternativa: escala limitada en DEV si no llega a tiempo PROD.</span>
+              <span class="obj-status critical">⚑ Crítico · primeras 2 semanas</span>
+            </li>
+            <li class="obj-item">
+              <span class="obj-num">03</span>
+              <span class="obj-text"><strong>Observabilidad: Grafana cross-account + logs</strong> — un solo Grafana para todos los ambientes (cross-account); logs con Firelens/Loki directo a S3 con lifecycle policies para retención larga. Falta investigar/configurar envío cross-account desde PROD. Retención PROD: ≥2 semanas–1 mes.</span>
+              <span class="obj-status active">Activo · Grafana ya corre en DEV</span>
+            </li>
+            <li class="obj-item">
+              <span class="obj-num">04</span>
+              <span class="obj-text"><strong>Optimización arquitectura ingestión</strong> — reducir costo ~$700→~$200/mes; preparar para absorber 100× telemetría de 7-Eleven</span>
+              <span class="obj-status active">Activo</span>
+            </li>
+            <li class="obj-item">
+              <span class="obj-num">05</span>
+              <span class="obj-text"><strong>Plan ahorro Fase 2</strong> — Terminal Servers/UltraSite (VMs VSS → VPN), baja VMs, liberar 83 IPs</span>
+              <span class="obj-status active">Activo</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="done-section">
+          <div class="section-label">Plan ahorro Fase 1 — Completado</div>
+          <div class="done-item">~CLP 1,2MM logrados (baja VMs, Sura, right sizing BDs)</div>
+          <div class="done-item">Acción reciente: CLP 0,5–0,7MM adicionales → total ~CLP 1,7–2MM</div>
+          <div class="done-item">IaC Terraform: casi todo Core Platform cubierto (incl. front + BFF cerrado el viernes)</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── CROSS-POD DEPENDENCIES TABLE ── -->
+  <div class="deps-section">
+    <div class="deps-title">Dependencias Cross-Pod · Julio–Agosto 2026</div>
+    <div style="overflow-x:auto;">
+      <table class="deps-table">
+        <thead>
+          <tr>
+            <th style="width:110px;">Desde</th>
+            <th style="width:110px;">Hacia</th>
+            <th>Dependencia</th>
+            <th style="width:80px;">Riesgo</th>
+            <th style="width:120px;">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="pod-tag pt-bot">Bot/AI</span><br><span class="pod-tag pt-core" style="margin-top:3px;display:inline-block;">Core Plt.</span></td>
+            <td><span class="pod-tag pt-core">Core Plt.</span></td>
+            <td><strong>Rules Engine MVP</strong> — Leandro owner. Alcance acordado: alarma→ticket por clasificación/entidad/perfil + reglas FDD simples 1:1. Sin el RE el bot no puede replicar el flujo VSS en la nueva plataforma. Requiere inventory poblado primero.</td>
+            <td class="risk-high">Crítico</td>
+            <td><span class="obj-status blocked">⚑ No iniciado</span></td>
+          </tr>
+          <tr>
+            <td><span class="pod-tag pt-di">Data Ing.</span></td>
+            <td><span class="pod-tag pt-core">Core Plt.</span></td>
+            <td><strong>Datos normalizados para Rules Engine</strong> — DI debe poblar inventory (sites/assets/devices) para UP y Chedraui. Sin datos no se puede probar nada del RE ni ver telemetría. Discovery manual ya existe; falta cargarlo al nuevo modelo.</td>
+            <td class="risk-high">Alto</td>
+            <td><span class="obj-status active">En progreso</span></td>
+          </tr>
+          <tr>
+            <td><span class="pod-tag pt-infra">Infra POD</span></td>
+            <td style="color:var(--text-muted);font-size:11px;">Todos los PODs</td>
+            <td><strong>Ambiente PROD operativo</strong> — Infra debe levantar PROD y ejecutar prueba de estrés (primeras 2 semanas). Sin PROD no hay validación end-to-end ni posibilidad de switch en agosto. DEV a escala limitada como alternativa.</td>
+            <td class="risk-high">Alto</td>
+            <td><span class="obj-status active">Target: 2 semanas</span></td>
+          </tr>
+          <tr>
+            <td><span class="pod-tag pt-bot">Bot/AI</span></td>
+            <td><span class="pod-tag pt-core">Core Plt.</span></td>
+            <td><strong>APIs Energy Core para bots</strong> — Leandro confirma y expone: tickets/alarmas por asset, telemetría (series temporales), publicación en tópico al crear alarma/ticket, inventory, horarios de tienda. El front consume Energy Core; bots necesitan lo mismo + eventos.</td>
+            <td class="risk-medium">Medio</td>
+            <td><span class="obj-status pending">Por confirmar</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--text-muted);font-size:11px;">Todos</td>
+            <td><span class="pod-tag pt-ops">Operaciones</span></td>
+            <td><strong>Feedback de Operaciones</strong> — demo realizada el 11/jun; sin feedback hasta hoy. Christian gestiona deadline con Abel y Martino: "no news = good news". Si no hay feedback antes del 31/jul, la plataforma sale como está. Sesiones semanales focalizadas desde ahora.</td>
+            <td class="risk-medium">Medio</td>
+            <td><span class="obj-status blocked">⚑ Sin feedback</span></td>
+          </tr>
+          <tr>
+            <td><span class="pod-tag pt-infra">Infra POD</span></td>
+            <td style="color:var(--text-muted);font-size:11px;">Externo</td>
+            <td><strong>Terminal Servers + UltraSite</strong> — VMs que usan los VSS para acceso remoto. Potencial ahorro $1.000+/mes. Requiere mapeo de VMs vs acceso web + gestión del cambio con VSS.</td>
+            <td class="risk-medium">Medio</td>
+            <td><span class="obj-status pending">En gestión · julio</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ─── PRÓXIMOS PASOS ── -->
+  <div class="next-steps-section">
+    <div class="deps-title">Próximos Pasos por Responsable — Reunión 06/jul</div>
+    <div style="overflow-x:auto;">
+      <table class="ns-table">
+        <thead>
+          <tr>
+            <th style="width:120px;">Responsable</th>
+            <th>Acción</th>
+            <th style="width:100px;">Plazo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="person-tag person-christian">Christian</span></td>
+            <td>Compartir este artefacto para revisión antes de la reunión del miércoles. Cada líder valida objetivos, dependencias y bloqueos de su POD.</td>
+            <td style="color:var(--s-blocked);font-weight:700;">Antes del miércoles</td>
+          </tr>
+          <tr>
+            <td><span class="person-tag person-christian">Christian</span></td>
+            <td>Reunirse con Abel y Martino (Operaciones) para establecer deadline de feedback: "no news = good news". Si no hay feedback antes del 31/jul, la plataforma sale como está.</td>
+            <td style="color:var(--s-blocked);font-weight:700;">Esta semana</td>
+          </tr>
+          <tr>
+            <td><span class="person-tag person-jmc">José Miguel</span></td>
+            <td>Poblar la base con sites/assets/devices para United Pacific y Chedraui usando los resultados del Discovery. Coordinar con Leandro por gaps del modelo de datos.</td>
+            <td>Julio</td>
+          </tr>
+          <tr>
+            <td><span class="person-tag person-jmc">José Miguel</span></td>
+            <td>Coordinar sesiones semanales con Operaciones para validar flujos de Rules Engine y Ticket Management Workflow.</td>
+            <td>Semanal</td>
+          </tr>
+          <tr>
+            <td><span class="person-tag person-leandro">Leandro</span></td>
+            <td>Revisar definición del Rules Engine en el repo y acordar el alcance MVP con José Miguel y Christian antes de implementar.</td>
+            <td>Esta semana</td>
+          </tr>
+          <tr>
+            <td><span class="person-tag person-leandro">Leandro</span></td>
+            <td>Confirmar y exponer las APIs de Energy Core necesarias para Bots (tickets, alarmas, telemetría por asset). Evaluar emisión de eventos en tópicos al crear alarmas/tickets.</td>
+            <td>Julio</td>
+          </tr>
+          <tr>
+            <td><span class="person-tag person-leandro">Leandro</span></td>
+            <td>Configurar 2 sitios por cliente en DEV (UP, Chedraui, 7-Eleven) para pruebas de telemetría y alarmas. Definir estrategia de ingesta limitada y limpieza periódica en DEV.</td>
+            <td>Julio</td>
+          </tr>
+          <tr>
+            <td><span class="person-tag person-daniel">Daniel</span></td>
+            <td>Levantar ambiente PROD replicando DEV con Terraform. Revisar settings de escalabilidad y monitoreo. Target: próximas 2 semanas.</td>
+            <td style="color:var(--s-blocked);font-weight:700;">2 semanas</td>
+          </tr>
+          <tr>
+            <td><span class="person-tag person-daniel">Daniel</span></td>
+            <td>Preparar y ejecutar prueba de estrés/performance con métricas en Grafana. Configurar Grafana cross-account y definir retención de logs en S3 (lifecycle policies, ≥2 semanas–1 mes en PROD).</td>
+            <td style="color:var(--s-blocked);font-weight:700;">2 semanas</td>
+          </tr>
+          <tr>
+            <td><span class="person-tag person-lautaro">Lautaro</span></td>
+            <td>Mapear el modelo de datos actual (ia-microservice) al nuevo modelo de Core Platform. Listar dudas conceptuales (asset vs device, relaciones) y documentar gaps.</td>
+            <td>Esta semana</td>
+          </tr>
+          <tr>
+            <td><span class="person-tag person-lautaro">Lautaro</span></td>
+            <td>Detallar necesidades de APIs/eventos: creación de alarmas/tickets, telemetría, inventory, horarios de tienda. Aplicar workarounds temporales donde aplique.</td>
+            <td>Esta semana</td>
+          </tr>
+          <tr>
+            <td><span class="person-tag person-equipo">Todos</span></td>
+            <td>Preparar presentación de objetivos mensuales por POD para la reunión del miércoles usando el template acordado. Reflejar dependencias y bloqueos con claridad.</td>
+            <td style="color:var(--s-blocked);font-weight:700;">Antes del miércoles</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
