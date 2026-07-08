@@ -291,6 +291,8 @@
   .person-tag { font-size: 10px; font-weight: 700; letter-spacing: .04em; padding: 2px 7px; color: #fff; white-space: nowrap; display: inline-block; }
   .person-christian { background: #0369A1; }
   .person-lautaro   { background: #7C3AED; }
+  .person-brandon   { background: #BE185D; }
+  .person-eric      { background: #0F766E; }
   .person-jmc       { background: #059669; }
   .person-leandro   { background: #B45309; }
   .person-daniel    { background: #374151; }
@@ -314,7 +316,7 @@
     <h1>Keedian Engineering</h1>
     <span class="badge">Cross Pod</span>
   </div>
-  <span class="meta">Objetivos por POD · Julio–Agosto 2026 &nbsp;·&nbsp; Actualizado 6/jul</span>
+  <span class="meta">Objetivos por POD · Julio–Agosto 2026 &nbsp;·&nbsp; Actualizado 8/jul</span>
 </header>
 
 <!-- ── CROSS-POD BANNER ── -->
@@ -326,7 +328,7 @@
       <div class="cross-goal">
         <div class="cross-goal-num">C1</div>
         <div class="cross-goal-text">
-          <strong>PROD con data de United Pacific + Chedraui fluyendo a escala</strong> — ambiente productivo habilitado, inventory poblado (sites/assets/devices), telemetría y alarmas normalizadas. <em>7-Eleven queda para después.</em>
+          <strong>PROD con data de United Pacific + Chedraui fluyendo a escala</strong> — ambiente productivo habilitado, inventory poblado (sites/assets/devices), telemetría y alarmas normalizadas. <em>7-Eleven queda para después del switch.</em>
           <span class="cross-goal-deadline">Vence: 31/jul</span>
           <div class="cross-pods">
             <span class="cpod cpod-core">Core Platform</span>
@@ -419,7 +421,7 @@
 
         <div class="pod-head">
           <div class="pod-name" style="color:var(--c-bot)">Bot / AI Automation</div>
-          <div class="pod-sprint">Sprint 17–18</div>
+          <div class="pod-sprint">Primary + Differentiation</div>
         </div>
 
         <div class="team-row">
@@ -433,50 +435,70 @@
         <div class="sep"></div>
 
         <div>
-          <div class="section-label">Objetivos julio</div>
+          <div class="section-label">Foco: cerrar loop de inteligencia + abrir intake inbound</div>
           <ul class="obj-list">
             <li class="obj-item">
               <span class="obj-num">01</span>
-              <span class="obj-text"><strong>Mapear modelo de datos actual al nuevo</strong> — Lautaro: analizar relaciones (asset vs device), listar dudas/gaps conceptuales, documentar necesidades de APIs y eventos para consumo de bot en nueva plataforma</span>
-              <span class="obj-status active">Esta semana</span>
+              <span class="obj-text"><strong>Task Manager × IVR</strong> — reemplazar el IVR por un Task Manager Agent que atiende el intake inbound y redirige a agentes inbound; incluye construir agentes inbound. Chedraui validado en UAT; abre la puerta a todos los inbounds. (Lautaro)</span>
+              <span class="obj-status critical">⚑ Crítico · Primary</span>
             </li>
             <li class="obj-item">
               <span class="obj-num">02</span>
-              <span class="obj-text"><strong>Loop de medición completo</strong> — KPIs #30/#36/#41/#43 en UI + backfill scoring 25%→90% (~$15–30, decisión Brandon)</span>
-              <span class="obj-status active">Activo</span>
+              <span class="obj-text"><strong>Peritus → analista de calidad</strong> — pasar de score por llamada a reportes accionables de tendencias, modos de falla y feedback por flujo corriendo en prod. QA automatizado sobre los datos generados. (Lautaro / Christian)</span>
+              <span class="obj-status active">Activo · Primary</span>
             </li>
             <li class="obj-item">
               <span class="obj-num">03</span>
-              <span class="obj-text"><strong>Colocar agentes antes del IVR</strong> — sin cross-dependencias. Genera información de tasa de contacto y comportamiento antes de IVR. <em>Sin bloqueo externo.</em></span>
-              <span class="obj-status active">Activo</span>
+              <span class="obj-text"><strong>Persona v3 — arena única humanos + bots</strong> — humanos entran como personas, el bot aprende de los mejores; competencia auto-optimizante (quien mejor rinde gana tráfico); leaderboard live; métrica de supervivencia de apertura. (Brandon)</span>
+              <span class="obj-status active">Activo · Differentiation</span>
             </li>
             <li class="obj-item">
               <span class="obj-num">04</span>
-              <span class="obj-text"><strong>Cerrar calls_v3</strong> — deprecar <code>audit_logs</code>, migrar lectores, branch <code>feat/calls-v3-ui-read-migration</code></span>
-              <span class="obj-status active">Activo</span>
+              <span class="obj-text"><strong>Reflective agents</strong> — cerrar el loop de inteligencia: juicio del perito vuelve al bot y lo mejora solo (memoria por tienda / por persona / de dominio). v1 sobre ≥1 flujo. (Lautaro)</span>
+              <span class="obj-status active">Activo · Differentiation</span>
             </li>
             <li class="obj-item">
               <span class="obj-num">05</span>
-              <span class="obj-text"><strong>Agentes in BAU</strong> — generar información del proceso de negocio como subproducto de cada interacción; alineado con objetivo de medición</span>
-              <span class="obj-status pending">Pendiente</span>
+              <span class="obj-text"><strong>Cerrar calls_v3</strong> — consolidar source of truth única de telemetría (retirar colecciones viejas); subir fiabilidad del dato que alimenta todo lo demás. (Brandon)</span>
+              <span class="obj-status active">Activo</span>
+            </li>
+            <li class="obj-item">
+              <span class="obj-num">06</span>
+              <span class="obj-text"><strong>Customer Value Intelligence</strong> — ROI report bot-vs-humano + auditoría de data gaps como input del KPI #5 de la iniciativa cross-pod (owner: Desire). (Lautaro / Christian)</span>
+              <span class="obj-status critical">⚑ Hito: 17/jul</span>
+            </li>
+            <li class="obj-item">
+              <span class="obj-num">07</span>
+              <span class="obj-text"><strong>Observabilidad + Stakeholder Insights</strong> — iterar KPIs, datos más fiables, comparativo bot-vs-humano presentable (Christian); QC tool con nombres reales, export y drill-down para supervisores (Eric).</span>
+              <span class="obj-status active">Activo</span>
+            </li>
+            <li class="obj-item">
+              <span class="obj-num">08</span>
+              <span class="obj-text"><strong>Chedraui → prod</strong> — go-live ≥1 banner, pendiente de mods de OPS/CS (IVR + comportamiento). Desarrollo entregado al 100%. (Lautaro)</span>
+              <span class="obj-status pending">Pendiente mods cliente</span>
+            </li>
+            <li class="obj-item">
+              <span class="obj-num">09</span>
+              <span class="obj-text"><strong>Migración AI platform</strong> — definir capa de abstracción dual-bot + plan de portabilidad a Core. Scope del mes: abstracción + plan (gated en Core). (Lautaro)</span>
+              <span class="obj-status pending">Discovery · gated en Core</span>
             </li>
           </ul>
-          <p class="obj-note">ℹ No hay compromiso de "bot listo en nueva plataforma" para fin de julio. Julio = preparar condiciones, mapear modelo y detallar necesidades de API/eventos.</p>
+          <p class="obj-note">ℹ United Pacific migra a agentes persistentes en julio (cierre de la migración iniciada en junio). ≥2 clientes sobre config Persona sin código es el OKR de escala.</p>
         </div>
 
         <div class="info-section">
-          <div class="section-label">Necesidades de API para nueva plataforma</div>
+          <div class="section-label">Necesidades de API para nueva plataforma (C3)</div>
           <div class="info-item">Creación y lectura de alarmas y tickets por asset</div>
           <div class="info-item">Telemetría: series temporales últimas 24h por asset (contexto para decisiones del bot)</div>
           <div class="info-item">Publicación en tópico al crearse alarma/ticket (Kafka / MQTT / Kinesis — a definir con Leandro)</div>
-          <div class="info-item">Inventory: sites, assets, devices (aún no expuesto en front)</div>
-          <div class="info-item">Horarios de tienda por sitio (workaround temporal mientras no esté en Inventory/front)</div>
+          <div class="info-item">Inventory: sites, assets, devices con jerarquía completa</div>
+          <div class="info-item">Horarios de tienda por sitio (workaround temporal mientras no esté en Inventory)</div>
         </div>
 
         <div class="blockers-section">
           <div class="section-label">Blockers</div>
-          <div class="blocker-item"><strong>Rules Engine no implementado</strong> — sin él el bot no puede simular el flujo actual VSS (alarma→ticket) ni operar end-to-end en la nueva plataforma</div>
-          <div class="blocker-item">APIs de Energy Core para bot aún no definidas ni expuestas — Leandro debe confirmar y exponer endpoints</div>
+          <div class="blocker-item"><strong>Rules Engine no implementado</strong> — sin él el bot no puede simular el flujo VSS (alarma→ticket) ni operar end-to-end en la nueva plataforma</div>
+          <div class="blocker-item">APIs de Energy Core para bot no expuestas — Leandro debe confirmar y exponer endpoints</div>
         </div>
 
       </div>
@@ -491,7 +513,7 @@
 
         <div class="pod-head">
           <div class="pod-name" style="color:var(--c-core)">Core Platform</div>
-          <div class="pod-sprint">Sprint activo</div>
+          <div class="pod-sprint">Differentiation</div>
         </div>
 
         <div class="team-row">
@@ -505,41 +527,41 @@
         <div class="sep"></div>
 
         <div>
-          <div class="section-label">Objetivos julio</div>
+          <div class="section-label">Outcome: una alarma genera un ticket vía Rules Engine en DEV</div>
           <ul class="obj-list">
             <li class="obj-item">
               <span class="obj-num">01</span>
-              <span class="obj-text"><strong>Rules Engine MVP</strong> — Leandro: revisar definición en repo, acordar alcance con JMC/Christian. <em>Alcance acordado:</em> alarma→ticket según clasificación + entidad objetivo (site/device/asset) + perfiles; reglas FDD 1:1 simples. Sin métricas computadas ni combinaciones.</span>
+              <span class="obj-text"><strong>Rules Engine MVP</strong> — alarma→ticket según clasificación + entidad objetivo (site/device/asset) + perfiles; reglas FDD 1:1 simples. Sin métricas computadas ni combinaciones. Probado con data real de UP y Chedraui en DEV. (Leandro)</span>
               <span class="obj-status critical">⚑ Crítico · Gates todo</span>
             </li>
             <li class="obj-item">
               <span class="obj-num">02</span>
-              <span class="obj-text"><strong>Poblar inventory UP + Chedraui</strong> — José Miguel: cargar sites/assets/devices en el nuevo modelo usando resultados del Discovery (ya disponibles para UP y Chedraui). Coordinar con Leandro por gaps del modelo.</span>
-              <span class="obj-status active">En progreso</span>
+              <span class="obj-text"><strong>Inventory PRD-01</strong> — navegación jerárquica de sites/assets/devices. Soporte a gaps de modelo para poblar UP + Chedraui a escala. (Micaela + Leandro)</span>
+              <span class="obj-status active">Activo</span>
             </li>
             <li class="obj-item">
               <span class="obj-num">03</span>
-              <span class="obj-text"><strong>Exponer APIs para bots</strong> — Leandro: confirmar y publicar endpoints de Energy Core que necesita Bot/AI: tickets, alarmas, telemetría por asset, evaluación de emisión de eventos en tópicos</span>
-              <span class="obj-status pending">Por confirmar</span>
+              <span class="obj-text"><strong>Cube Core — dashboards y analytics</strong> — avance de la capa analítica y de visualización de la plataforma. (Jimmy)</span>
+              <span class="obj-status active">Activo</span>
             </li>
             <li class="obj-item">
               <span class="obj-num">04</span>
-              <span class="obj-text"><strong>Validación semanal con Operaciones</strong> — sesiones focalizadas en Rules Engine y Ticket Management Workflow; José Miguel coordina. Abel ya tiene accesos.</span>
+              <span class="obj-text"><strong>Observabilidad + stress test en Pre</strong> — integración OpenTelemetry y métricas a Grafana; primera validación de performance antes de producción. (José)</span>
               <span class="obj-status active">Activo</span>
             </li>
             <li class="obj-item">
               <span class="obj-num">05</span>
-              <span class="obj-text"><strong>PRD-01 Inventory + PRD-02 Occurrences + PRD-04 Tickets</strong> — navegación jerarquía, gestión de alarmas y casos (Micaela, José, Jimmy)</span>
-              <span class="obj-status active">Activo</span>
+              <span class="obj-text"><strong>APIs y soporte para bots</strong> — confirmar y exponer endpoints de Energy Core (tickets, alarmas, telemetría por asset, eventos en tópicos) + cerrar gaps del modelo de inventory. (Leandro)</span>
+              <span class="obj-status pending">Por confirmar alcance</span>
             </li>
           </ul>
-          <p class="obj-note">ℹ 2 sitios UP + 2 Chedraui + 2 7-Eleven en DEV para pruebas iniciales (telemetría + alarmas). Luego replicar a PROD. DEV: ingesta limitada con limpieza periódica (~1–2 meses).</p>
+          <p class="obj-note">ℹ El loop de feedback con Operaciones sigue pendiente de cierre desde la demo del 11/jun. Sesiones semanales con deadline explícito: si no hay feedback antes del 31/jul, la plataforma sale como está.</p>
         </div>
 
         <div class="blockers-section">
           <div class="section-label">Blockers</div>
-          <div class="blocker-item"><strong>Datos normalizados incompletos</strong> — sin sites/assets/devices en el nuevo modelo no se puede probar Rules Engine ni ver telemetría de Chedraui ni UP</div>
-          <div class="blocker-item">Feedback de Operaciones ausente desde demo del 11/jun — Christian gestiona deadline "no news, good news" con Abel y Martino</div>
+          <div class="blocker-item"><strong>Datos normalizados incompletos</strong> — sin sites/assets/devices en el nuevo modelo (UP+Chedraui) no se puede probar Rules Engine ni ver telemetría</div>
+          <div class="blocker-item">Ambiente PROD depende de Infra POD (Terraform) — sin PROD no hay validación end-to-end ni switch en agosto</div>
         </div>
 
       </div>
@@ -554,50 +576,60 @@
 
         <div class="pod-head">
           <div class="pod-name" style="color:var(--c-di)">Data Ingestion</div>
-          <div class="pod-sprint">Sprint 7</div>
+          <div class="pod-sprint">Foundational</div>
         </div>
 
         <div class="team-row">
           <span class="team-label">Equipo</span>
           <span class="chip lead">José Miguel Concha (lead)</span>
-          <span class="chip">Rabdy Gutiérrez</span>
           <span class="chip">Raúl Gutiérrez</span>
+          <span class="chip">Rabdy Gutiérrez</span>
           <span class="chip">Luis Ojeda</span>
         </div>
 
         <div class="sep"></div>
 
         <div>
-          <div class="section-label">Objetivos julio</div>
+          <div class="section-label">Outcome: data UP+Chedraui completa fluyendo en PROD — 31/jul</div>
           <ul class="obj-list">
             <li class="obj-item">
               <span class="obj-num">01</span>
-              <span class="obj-text"><strong>Data Chedraui + UP completa en productivo</strong> — Emerson Setpoint Check (activación consumo Chedraui) + Site Setup en PROD. Foco: UP y Chedraui a escala. 7-Eleven espera. <em>(cross C1)</em></span>
-              <span class="obj-status active">Crítico · 31/jul</span>
+              <span class="obj-text"><strong>Data UP + Chedraui a escala en PROD</strong> — Emerson CPR productivo (Chedraui), UP adapter estable, Emerson E3 productivo (Raúl). Telemetría y alarmas normalizadas fluyendo. <em>7-Eleven: no en scope.</em> (JM / Raúl / Israel)</span>
+              <span class="obj-status critical">⚑ C1 · 31/jul</span>
             </li>
             <li class="obj-item">
               <span class="obj-num">02</span>
-              <span class="obj-text"><strong>Poblar inventory: sites/assets/devices</strong> — cargar el resultado del Discovery manual para UP y Chedraui en la nueva base. Coordinar con Leandro por gaps de modelo. Discovery ya existe (Thingsport + auditorías).</span>
+              <span class="obj-text"><strong>Poblar inventory sites/assets/devices</strong> — cargar Discovery manual (Thingsport + auditorías) para UP y Chedraui en la nueva base. Proveer catálogo de perfiles según realidad de clientes. Coordinar gaps con Leandro. (JM + Israel)</span>
               <span class="obj-status active">Activo · urgente</span>
             </li>
             <li class="obj-item">
               <span class="obj-num">03</span>
-              <span class="obj-text"><strong>Inputs para Rules Engine</strong> — proveer datos normalizados (telemetría, assets, sitios) que necesita Leandro. Coordinar contratos de datos con Core Platform.</span>
+              <span class="obj-text"><strong>Dashboards Tottus + expansión BCI</strong> — Tottus en ThingsBoard (ΔT, runtime, alarmas, LoRaWAN); nuevos edificios Banco de Chile replicando plantilla El Bosque. (Luis)</span>
               <span class="obj-status active">Activo</span>
             </li>
             <li class="obj-item">
               <span class="obj-num">04</span>
-              <span class="obj-text"><strong>Keedian Link: LoRaWAN + Danfoss</strong> — nuevos componentes para PoC TOTUS</span>
-              <span class="obj-status pending">Backlog</span>
+              <span class="obj-text"><strong>Automatización ACCH + autoservicio Stefanía</strong> — modularizar 7 informes ACCH (módulos independientes por tipo); habilitar a Stefanía para gestionar ajustes autónomamente con Power BI + MCP. (Luis)</span>
+              <span class="obj-status active">Activo</span>
+            </li>
+            <li class="obj-item">
+              <span class="obj-num">05</span>
+              <span class="obj-text"><strong>ISO 27001:2022 Fase 2</strong> — sesiones de comisión + cerrar controles (auditd, SSH key-only, fail2ban, GreengrassIoTPolicy). Target: ≥2 controles cerrados. (~30% capacity Rabdy)</span>
+              <span class="obj-status active">Activo</span>
+            </li>
+            <li class="obj-item">
+              <span class="obj-num">06</span>
+              <span class="obj-text"><strong>Adapter Danfoss PoC</strong> — coordinar equipo de prueba en terreno con Field Services (Falabella). Bloqueado por disponibilidad del equipo. (JM)</span>
+              <span class="obj-status pending">Pendiente Field Services</span>
             </li>
           </ul>
-          <p class="obj-note">ℹ Alarmas son prioridad sobre telemetría (Operaciones trabaja por alarmas). Excepción: Chedraui requiere telemetría prioritaria por FDD en curso (servicio pagado).</p>
+          <p class="obj-note">ℹ Bug alarmas El Super 44 / Smart &amp; Final E3 bloqueado por ruta de red 1025/TCP (ticket 86ahzgt4y en Infra). Diagnóstico completo; en espera de habilitación.</p>
         </div>
 
         <div class="blockers-section">
           <div class="section-label">Blockers</div>
-          <div class="blocker-item">Entorno PROD depende de Infra POD levantando ambiente — coordinación cross-pod requerida</div>
-          <div class="blocker-item">Gaps del modelo de datos (sites/assets/devices) deben resolverse con Leandro antes de poblar a escala</div>
+          <div class="blocker-item">Entorno PROD depende de Infra POD — sin PROD no hay validación end-to-end ni switch en agosto</div>
+          <div class="blocker-item">Ruta de red poller → RTU (1025/TCP) bloqueada en Infra (ticket 86ahzgt4y) — impide cerrar bugs de alarmas El Super 44 / Smart &amp; Final E3</div>
         </div>
 
       </div>
@@ -612,59 +644,64 @@
 
         <div class="pod-head">
           <div class="pod-name" style="color:var(--c-infra)">Platform Engineering · Infra POD</div>
-          <div class="pod-sprint">Activo</div>
+          <div class="pod-sprint">Foundational</div>
         </div>
 
         <div style="margin-top:-6px;">
-          <span class="pod-formal-badge">POD formal con co-autoría en decisiones técnicas</span>
+          <span class="pod-formal-badge">Primer mes como POD formal</span>
         </div>
 
         <div class="team-row">
           <span class="team-label">Equipo</span>
           <span class="chip lead">Daniel Castellanos (lead)</span>
           <span class="chip arch">Nicolás Sanfilippo</span>
+          <span class="chip">Juan Fajardo Barrero</span>
           <span class="chip">Edgar Arévalo</span>
-          <span class="chip">Rabdy Gutiérrez</span>
         </div>
 
         <div class="sep"></div>
 
         <div>
-          <div class="section-label">Objetivos julio (primeras 2 semanas · crítico)</div>
+          <div class="section-label">Outcome: fundación PROD habilitada para UP+Chedraui a fin de julio</div>
           <ul class="obj-list">
             <li class="obj-item">
               <span class="obj-num">01</span>
-              <span class="obj-text"><strong>Levantar ambiente PROD</strong> — replicar DEV en cuenta de producción vía Terraform (IaC ya cubre casi todo Core Platform incl. front/BFF). Revisar settings de escalabilidad y monitoreo. Créditos AWS negociados: ~$45,000.</span>
-              <span class="obj-status critical">⚑ Crítico · 2 semanas</span>
+              <span class="obj-text"><strong>Terraform 100%</strong> — completar migración de servicios restantes de Energy (Cube + Integrations) a IaC; entornos DEV/PROD levantables y destruibles en minutos. (Nicolás)</span>
+              <span class="obj-status critical">⚑ Crítico · habilita PROD</span>
             </li>
             <li class="obj-item">
               <span class="obj-num">02</span>
-              <span class="obj-text"><strong>Prueba de estrés/performance</strong> — levantar PROD, dispararle datos a escala esperada, medir con Grafana, identificar cuellos de botella de performance, luego apagar. Alternativa: escala limitada en DEV si no llega a tiempo PROD.</span>
-              <span class="obj-status critical">⚑ Crítico · primeras 2 semanas</span>
+              <span class="obj-text"><strong>Prueba de estrés — primera ejecución</strong> — definir enfoque y herramientas; correr primera prueba a ~500 sitios en entorno aislado. Escala completa 7-Eleven (~7.000 sitios) queda para segunda etapa. (Nicolás)</span>
+              <span class="obj-status active">Activo · primeras 2 semanas</span>
             </li>
             <li class="obj-item">
               <span class="obj-num">03</span>
-              <span class="obj-text"><strong>Observabilidad: Grafana cross-account + logs</strong> — un solo Grafana para todos los ambientes (cross-account); logs con Firelens/Loki directo a S3 con lifecycle policies para retención larga. Falta investigar/configurar envío cross-account desde PROD. Retención PROD: ≥2 semanas–1 mes.</span>
-              <span class="obj-status active">Activo · Grafana ya corre en DEV</span>
+              <span class="obj-text"><strong>Observabilidad OTel + Grafana cross-account</strong> — stack escalable para servicios backend; alertas y canales de notificación operativos; un solo Grafana para todos los ambientes (cross-account). (Daniel)</span>
+              <span class="obj-status active">Activo</span>
             </li>
             <li class="obj-item">
               <span class="obj-num">04</span>
-              <span class="obj-text"><strong>Optimización arquitectura ingestión</strong> — reducir costo ~$700→~$200/mes; preparar para absorber 100× telemetría de 7-Eleven</span>
+              <span class="obj-text"><strong>Reducción costos Terminal Servers + instancias</strong> — revisar VMs usadas como intermediarios (scripts, ping/SSH) que podrían resolverse con VPN + certificados directos. (Juan Fajardo)</span>
               <span class="obj-status active">Activo</span>
             </li>
             <li class="obj-item">
               <span class="obj-num">05</span>
-              <span class="obj-text"><strong>Plan ahorro Fase 2</strong> — Terminal Servers/UltraSite (VMs VSS → VPN), baja VMs, liberar 83 IPs</span>
+              <span class="obj-text"><strong>Ahorro OCI Legados</strong> — continuar reducción de costos en Oracle Cloud (objetivo similar a los ~$700–1k/mes de junio). (Edgar)</span>
               <span class="obj-status active">Activo</span>
+            </li>
+            <li class="obj-item">
+              <span class="obj-num">06</span>
+              <span class="obj-text"><strong>Automatización evaluación candidatos RH — Fase 2</strong> — segunda fase con Test Gorilla; requiere coordinación con RH para siguientes requerimientos. (Edgar)</span>
+              <span class="obj-status pending">Pendiente coord. RH</span>
             </li>
           </ul>
         </div>
 
         <div class="done-section">
-          <div class="section-label">Plan ahorro Fase 1 — Completado</div>
-          <div class="done-item">~CLP 1,2MM logrados (baja VMs, Sura, right sizing BDs)</div>
-          <div class="done-item">Acción reciente: CLP 0,5–0,7MM adicionales → total ~CLP 1,7–2MM</div>
-          <div class="done-item">IaC Terraform: casi todo Core Platform cubierto (incl. front + BFF cerrado el viernes)</div>
+          <div class="section-label">Logros Junio — punto de partida</div>
+          <div class="done-item">Estándares base Terraform AWS + inicio migración apps existentes (OTel, SonarQube)</div>
+          <div class="done-item">VPN Oracle–AWS establecida; optimización costos OCI (~$700–1k/mes)</div>
+          <div class="done-item">Primer mes como POD formal integrado al modelo de trabajo Keedian</div>
         </div>
 
       </div>
@@ -687,124 +724,141 @@
         </thead>
         <tbody>
           <tr>
-            <td><span class="pod-tag pt-bot">Bot/AI</span><br><span class="pod-tag pt-core" style="margin-top:3px;display:inline-block;">Core Plt.</span></td>
-            <td><span class="pod-tag pt-core">Core Plt.</span></td>
-            <td><strong>Rules Engine MVP</strong> — Leandro owner. Alcance acordado: alarma→ticket por clasificación/entidad/perfil + reglas FDD simples 1:1. Sin el RE el bot no puede replicar el flujo VSS en la nueva plataforma. Requiere inventory poblado primero.</td>
+            <td><span class="pod-tag pt-infra">Infra POD</span></td>
+            <td style="color:var(--text-muted);font-size:11px;">Todos los PODs</td>
+            <td><strong>Terraform 100% + Ambiente PROD operativo</strong> — Infra completa la migración a IaC y levanta PROD. Sin esto no hay validación end-to-end ni switch en agosto. Prueba de estrés (~500 sitios) valida la escala antes del switch. DEV a escala limitada como alternativa.</td>
             <td class="risk-high">Crítico</td>
-            <td><span class="obj-status blocked">⚑ No iniciado</span></td>
+            <td><span class="obj-status critical">⚑ Primeras 2 semanas</span></td>
           </tr>
           <tr>
             <td><span class="pod-tag pt-di">Data Ing.</span></td>
             <td><span class="pod-tag pt-core">Core Plt.</span></td>
-            <td><strong>Datos normalizados para Rules Engine</strong> — DI debe poblar inventory (sites/assets/devices) para UP y Chedraui. Sin datos no se puede probar nada del RE ni ver telemetría. Discovery manual ya existe; falta cargarlo al nuevo modelo.</td>
+            <td><strong>Datos normalizados para Rules Engine</strong> — DI puebla inventory (sites/assets/devices) para UP y Chedraui en PROD. Sin datos no se puede probar el Rules Engine ni ver telemetría. Discovery manual ya existe; falta cargarlo al nuevo modelo + resolver gaps con Leandro.</td>
             <td class="risk-high">Alto</td>
             <td><span class="obj-status active">En progreso</span></td>
           </tr>
           <tr>
-            <td><span class="pod-tag pt-infra">Infra POD</span></td>
-            <td style="color:var(--text-muted);font-size:11px;">Todos los PODs</td>
-            <td><strong>Ambiente PROD operativo</strong> — Infra debe levantar PROD y ejecutar prueba de estrés (primeras 2 semanas). Sin PROD no hay validación end-to-end ni posibilidad de switch en agosto. DEV a escala limitada como alternativa.</td>
-            <td class="risk-high">Alto</td>
-            <td><span class="obj-status active">Target: 2 semanas</span></td>
+            <td><span class="pod-tag pt-core">Core Plt.</span></td>
+            <td><span class="pod-tag pt-bot">Bot/AI</span><br><span class="pod-tag pt-di" style="margin-top:3px;display:inline-block;">Data Ing.</span></td>
+            <td><strong>Rules Engine MVP</strong> — Leandro owner. Alarma→ticket por clasificación/entidad/perfil + FDD 1:1. Sin el RE el bot no puede operar en la nueva plataforma; sin él tampoco se validan las alarmas normalizadas que produce DI.</td>
+            <td class="risk-high">Crítico</td>
+            <td><span class="obj-status pending">En desarrollo</span></td>
           </tr>
           <tr>
             <td><span class="pod-tag pt-bot">Bot/AI</span></td>
             <td><span class="pod-tag pt-core">Core Plt.</span></td>
-            <td><strong>APIs Energy Core para bots</strong> — Leandro confirma y expone: tickets/alarmas por asset, telemetría (series temporales), publicación en tópico al crear alarma/ticket, inventory, horarios de tienda. El front consume Energy Core; bots necesitan lo mismo + eventos.</td>
+            <td><strong>APIs Energy Core para bots</strong> — Leandro confirma y expone: tickets/alarmas por asset, telemetría series temporales, publicación en tópico al crear alarma/ticket, inventory, horarios de tienda. El front consume Energy Core; bots necesitan lo mismo + eventos.</td>
             <td class="risk-medium">Medio</td>
-            <td><span class="obj-status pending">Por confirmar</span></td>
+            <td><span class="obj-status pending">Por confirmar alcance</span></td>
+          </tr>
+          <tr>
+            <td><span class="pod-tag pt-bot">Bot/AI</span></td>
+            <td style="color:var(--text-muted);font-size:11px;">Cross-pod · Desire</td>
+            <td><strong>Customer Value Intelligence</strong> — Pod Bot/AI provee ROI report bot-vs-humano + auditoría de data gaps como input del KPI #5 de la iniciativa (owner: Desire). Hito: antes del 17/jul.</td>
+            <td class="risk-medium">Medio</td>
+            <td><span class="obj-status critical">⚑ Hito: 17/jul</span></td>
           </tr>
           <tr>
             <td style="color:var(--text-muted);font-size:11px;">Todos</td>
             <td><span class="pod-tag pt-ops">Operaciones</span></td>
-            <td><strong>Feedback de Operaciones</strong> — demo realizada el 11/jun; sin feedback hasta hoy. Christian gestiona deadline con Abel y Martino: "no news = good news". Si no hay feedback antes del 31/jul, la plataforma sale como está. Sesiones semanales focalizadas desde ahora.</td>
+            <td><strong>Feedback de Operaciones</strong> — demo del 11/jun sin respuesta. Sesiones semanales focalizadas (Rules Engine + Ticket Management). Deadline: si no hay feedback antes del 31/jul, la plataforma sale como está.</td>
             <td class="risk-medium">Medio</td>
             <td><span class="obj-status blocked">⚑ Sin feedback</span></td>
           </tr>
           <tr>
             <td><span class="pod-tag pt-infra">Infra POD</span></td>
-            <td style="color:var(--text-muted);font-size:11px;">Externo</td>
-            <td><strong>Terminal Servers + UltraSite</strong> — VMs que usan los VSS para acceso remoto. Potencial ahorro $1.000+/mes. Requiere mapeo de VMs vs acceso web + gestión del cambio con VSS.</td>
-            <td class="risk-medium">Medio</td>
-            <td><span class="obj-status pending">En gestión · julio</span></td>
+            <td><span class="pod-tag pt-di">Data Ing.</span></td>
+            <td><strong>Ruta de red poller → RTU (1025/TCP)</strong> — habilitar conectividad para cerrar bugs de alarmas El Super 44 / Smart &amp; Final E3. Ticket 86ahzgt4y. Diagnóstico de DI completo, en espera de Infra.</td>
+            <td class="risk-low">Bajo</td>
+            <td><span class="obj-status pending">Ticket abierto</span></td>
           </tr>
         </tbody>
       </table>
     </div>
   </div>
 
-  <!-- ─── PRÓXIMOS PASOS ── -->
+  <!-- ─── COMPROMISOS JULIO POR RESPONSABLE ── -->
   <div class="next-steps-section">
-    <div class="deps-title">Próximos Pasos por Responsable — Reunión 06/jul</div>
+    <div class="deps-title">Compromisos Julio por Responsable — Planificación 07/jul</div>
     <div style="overflow-x:auto;">
       <table class="ns-table">
         <thead>
           <tr>
             <th style="width:120px;">Responsable</th>
-            <th>Acción</th>
+            <th>Compromiso</th>
             <th style="width:100px;">Plazo</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><span class="person-tag person-christian">Christian</span></td>
-            <td>Compartir este artefacto para revisión antes de la reunión del miércoles. Cada líder valida objetivos, dependencias y bloqueos de su POD.</td>
-            <td style="color:var(--s-blocked);font-weight:700;">Antes del miércoles</td>
+            <td><span class="person-tag person-lautaro">Lautaro</span></td>
+            <td>Construir y llevar a prod el Task Manager Agent como reemplazo del IVR para intake inbound. Construir agentes inbound (empezando por Chedraui validado en UAT).</td>
+            <td>Julio</td>
+          </tr>
+          <tr>
+            <td><span class="person-tag person-lautaro">Lautaro</span></td>
+            <td>Peritus → pasar de score por llamada a analista de calidad en prod con reportes accionables de tendencias y modos de falla por flujo.</td>
+            <td>Fin semana 4</td>
+          </tr>
+          <tr>
+            <td><span class="person-tag person-lautaro">Lautaro</span></td>
+            <td>Reflective agents v1 — perito → memoria → Persona en ≥1 flujo. Cerrar el loop de inteligencia del bot.</td>
+            <td>Julio</td>
+          </tr>
+          <tr>
+            <td><span class="person-tag person-lautaro">Lautaro</span> <span class="person-tag person-christian">Christian</span></td>
+            <td>Customer Value Intelligence — ROI report bot-vs-humano + auditoría de data gaps como input KPI #5 (initiativa cross-pod, owner Desire).</td>
+            <td style="color:var(--s-critical);font-weight:700;">17/jul</td>
+          </tr>
+          <tr>
+            <td><span class="person-tag person-brandon">Brandon</span></td>
+            <td>Persona v3 — arena única humanos+bots: humanos como personas, competencia auto-optimizante, leaderboard live, métrica supervivencia apertura.</td>
+            <td>Julio</td>
+          </tr>
+          <tr>
+            <td><span class="person-tag person-brandon">Brandon</span></td>
+            <td>Cerrar calls_v3 — retirar colecciones viejas, consolidar source of truth única, subir fiabilidad del dato.</td>
+            <td>Julio</td>
           </tr>
           <tr>
             <td><span class="person-tag person-christian">Christian</span></td>
-            <td>Reunirse con Abel y Martino (Operaciones) para establecer deadline de feedback: "no news = good news". Si no hay feedback antes del 31/jul, la plataforma sale como está.</td>
-            <td style="color:var(--s-blocked);font-weight:700;">Esta semana</td>
+            <td>Iterar KPIs de observabilidad, mejorar fiabilidad del dato, dejar comparativo bot-vs-humano presentable para Operaciones y CS.</td>
+            <td>Julio</td>
           </tr>
           <tr>
-            <td><span class="person-tag person-jmc">José Miguel</span></td>
-            <td>Poblar la base con sites/assets/devices para United Pacific y Chedraui usando los resultados del Discovery. Coordinar con Leandro por gaps del modelo de datos.</td>
+            <td><span class="person-tag person-eric">Eric</span></td>
+            <td>Stakeholder Insights / QC — tool con nombres reales (no IDs), export, drill-down y flags precisos para supervisores. Destrabar adopción interna.</td>
+            <td>Julio</td>
+          </tr>
+          <tr>
+            <td><span class="person-tag person-leandro">Leandro</span></td>
+            <td>Rules Engine MVP — alarma→ticket por clasificación/entidad/perfil, FDD 1:1 simples, probado con data real UP+Chedraui en DEV. Scope acordado: sin métricas computadas ni combinaciones.</td>
+            <td style="color:var(--s-critical);font-weight:700;">Crítico · julio</td>
+          </tr>
+          <tr>
+            <td><span class="person-tag person-leandro">Leandro</span></td>
+            <td>Confirmar y exponer APIs de Energy Core para bots (tickets, alarmas, telemetría por asset, eventos en tópicos, inventory, horarios de tienda).</td>
             <td>Julio</td>
           </tr>
           <tr>
             <td><span class="person-tag person-jmc">José Miguel</span></td>
-            <td>Coordinar sesiones semanales con Operaciones para validar flujos de Rules Engine y Ticket Management Workflow.</td>
+            <td>Data UP + Chedraui a escala en PROD — Emerson CPR productivo (Chedraui), UP adapter estable. Poblar inventory con Discovery manual + catálogo de perfiles.</td>
+            <td style="color:var(--s-critical);font-weight:700;">31/jul</td>
+          </tr>
+          <tr>
+            <td><span class="person-tag person-jmc">José Miguel</span></td>
+            <td>Coordinar sesiones semanales de validación con Operaciones (flujos Rules Engine + Ticket Management Workflow). Deadline explícito: 31/jul.</td>
             <td>Semanal</td>
           </tr>
           <tr>
-            <td><span class="person-tag person-leandro">Leandro</span></td>
-            <td>Revisar definición del Rules Engine en el repo y acordar el alcance MVP con José Miguel y Christian antes de implementar.</td>
-            <td>Esta semana</td>
-          </tr>
-          <tr>
-            <td><span class="person-tag person-leandro">Leandro</span></td>
-            <td>Confirmar y exponer las APIs de Energy Core necesarias para Bots (tickets, alarmas, telemetría por asset). Evaluar emisión de eventos en tópicos al crear alarmas/tickets.</td>
-            <td>Julio</td>
-          </tr>
-          <tr>
-            <td><span class="person-tag person-leandro">Leandro</span></td>
-            <td>Configurar 2 sitios por cliente en DEV (UP, Chedraui, 7-Eleven) para pruebas de telemetría y alarmas. Definir estrategia de ingesta limitada y limpieza periódica en DEV.</td>
-            <td>Julio</td>
-          </tr>
-          <tr>
             <td><span class="person-tag person-daniel">Daniel</span></td>
-            <td>Levantar ambiente PROD replicando DEV con Terraform. Revisar settings de escalabilidad y monitoreo. Target: próximas 2 semanas.</td>
+            <td>Levantar ambiente PROD vía Terraform. Ejecutar prueba de estrés (~500 sitios). Configurar observabilidad OTel + Grafana cross-account + alertas.</td>
             <td style="color:var(--s-blocked);font-weight:700;">2 semanas</td>
           </tr>
           <tr>
-            <td><span class="person-tag person-daniel">Daniel</span></td>
-            <td>Preparar y ejecutar prueba de estrés/performance con métricas en Grafana. Configurar Grafana cross-account y definir retención de logs en S3 (lifecycle policies, ≥2 semanas–1 mes en PROD).</td>
-            <td style="color:var(--s-blocked);font-weight:700;">2 semanas</td>
-          </tr>
-          <tr>
-            <td><span class="person-tag person-lautaro">Lautaro</span></td>
-            <td>Mapear el modelo de datos actual (ia-microservice) al nuevo modelo de Core Platform. Listar dudas conceptuales (asset vs device, relaciones) y documentar gaps.</td>
-            <td>Esta semana</td>
-          </tr>
-          <tr>
-            <td><span class="person-tag person-lautaro">Lautaro</span></td>
-            <td>Detallar necesidades de APIs/eventos: creación de alarmas/tickets, telemetría, inventory, horarios de tienda. Aplicar workarounds temporales donde aplique.</td>
-            <td>Esta semana</td>
-          </tr>
-          <tr>
-            <td><span class="person-tag person-equipo">Todos</span></td>
-            <td>Preparar presentación de objetivos mensuales por POD para la reunión del miércoles usando el template acordado. Reflejar dependencias y bloqueos con claridad.</td>
-            <td style="color:var(--s-blocked);font-weight:700;">Antes del miércoles</td>
+            <td><span class="person-tag person-equipo">Todos los PODs</span></td>
+            <td>Sesiones de validación semanal con Operaciones. Si no hay feedback de Operaciones antes del 31/jul, la plataforma sale como está.</td>
+            <td>Semanal · máx. 31/jul</td>
           </tr>
         </tbody>
       </table>
